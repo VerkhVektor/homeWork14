@@ -6,31 +6,29 @@ public class ProductBasket {
     private Product[] basket;
 
 
-
-
-    public ProductBasket (){
+    public ProductBasket() {
         this.basket = new Product[5];
     }
 
-    public void addInBasket (Product product){
-          byte k = 0;
+    public void addInBasket(Product product) {
+        byte k = 0;
         for (int i = 0; i < basket.length; i++) {
-             if (basket[i] == null){
-                 basket[i] = product;
-                 break;
-             }
-             k++;
-         }
-         if(k == 5){
+            if (basket[i] == null) {
+                basket[i] = product;
+                break;
+            }
+            k++;
+        }
+        if (k == 5) {
             System.out.println("Невозможно добавить продукт");
         }
 
     }
 
-    public int getSummaryBasket(){
+    public int getSummaryBasket() {
         int summary = 0;
         for (Product product : basket) {
-            if (product == null){
+            if (product == null) {
                 continue;
             }
             summary += product.getCost();
@@ -38,15 +36,15 @@ public class ProductBasket {
         return summary;
     }
 
-    public void printBasketInfo(){
+    public void printBasketInfo() {
         int k = 0;
         for (int i = 0; i < basket.length; i++) {
-            if (basket[i] != null){
+            if (basket[i] != null) {
                 System.out.println(basket[i].getName() + ": " + basket[i].getCost());
                 k++;
             }
         }
-        if(k==0){
+        if (k == 0) {
             System.out.println("В корзине пусто");
         } else {
             System.out.println("Итого: " + getSummaryBasket());
@@ -56,7 +54,7 @@ public class ProductBasket {
 
     public boolean isInBasket(String name) {
         for (Product product : basket) {
-            if(product == null){
+            if (product == null) {
                 continue;
             }
             if (product.getName().equals(name)) {
