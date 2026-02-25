@@ -38,6 +38,5 @@ public class App {
         //Поиск товара по имени в пустой корзине.
         System.out.println(basket1.isInBasket("Монитор"));
 
-
     }
 }
