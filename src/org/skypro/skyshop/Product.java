@@ -1,6 +1,6 @@
 package org.skypro.skyshop;
 
-public abstract class Product {
+public abstract class Product implements Searchable{
     protected String name;
     //private final int cost;
 
@@ -19,6 +19,14 @@ public abstract class Product {
     public abstract boolean isSpecial();
 
 
+    @Override
+    public String searchTerm() {
+        return name;
+    }
 
+    @Override
+    public String searchContent() {
+        return "PRODUCT";
+    }
 }
 
