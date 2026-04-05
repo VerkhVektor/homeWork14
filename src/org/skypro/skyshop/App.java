@@ -5,8 +5,8 @@ import org.skypro.skyshop.basket.ProductBasket;
 
 import java.util.Arrays;
 
-public class App {
-    static void main() {
+public class App  {
+    static void main() throws SearchEngine.BestResultNotFound {
         Product product1 = new SimpleProduct("Телефон", 60000);
         Product product2 = new DiscountedProduct("Ноутбук", 50000, 20);
         Product product3 = new DiscountedProduct("МФУ", 40000, 15);
@@ -53,7 +53,7 @@ public class App {
         // Создайте несколько объектов Article
         Article article1 = new Article("Про уродов и Людей", "Статья про фильм Балабанова");
         Article article2 = new Article("Название статьи 2", "Текст второй статьи");
-        Article article3 = new Article("Название статьи 3", "Текст третьей статьи длиииинннный!!");
+        Article article3 = new Article("Название статьи 3", "Текст текст текст статьи длиииинннный!!");
 
         //Добавьте их в SearchEngine
 
@@ -66,6 +66,40 @@ public class App {
         System.out.println(Arrays.toString(testSearch1.search("Название статьи 3")));
         System.out.println(Arrays.toString(testSearch1.search("Телефон")));
         System.out.println(Arrays.toString(testSearch1.search("Текст второй статьи")));
+
+        try {
+            Product productExeption1 = new SimpleProduct("", 60000);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            Product productExeption2 = new DiscountedProduct("Ноутбук", 0, 20);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            Product productExeption3 = new DiscountedProduct("Ноутбук", 50000, 200);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        try {
+            System.out.println(testSearch1.maxCommonSearch("текст").toString());
+        } catch ( SearchEngine.BestResultNotFound e) {
+            System.out.println( e.getMessage());
+        }
+
+        try {
+            System.out.println(testSearch1.maxCommonSearch("неттакого").toString());
+        } catch ( SearchEngine.BestResultNotFound e) {
+            System.out.println( e.getMessage());
+        }
+
+
+
 
 
 

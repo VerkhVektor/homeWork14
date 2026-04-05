@@ -6,6 +6,12 @@ public abstract class Product implements Searchable{
 
     public Product(String name) {
         this.name = name;
+        //Название продукта не может быть пустой строкой или null. При этом пустая строка может быть также строкой,
+        // состоящей только из пробелов: в этом случае правило не выполняется, так как это неправильное
+        // название для продукта.
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Имя не может быть пустым!");
+        }
 
 
     }
@@ -17,6 +23,7 @@ public abstract class Product implements Searchable{
     public abstract int getPrice();
 
     public abstract boolean isSpecial();
+
 
 
     @Override

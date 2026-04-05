@@ -7,6 +7,12 @@ public class DiscountedProduct extends Product {
         super(name);
         this.basicPrice = basicPrice;
         this.discountPercent = discountPercent;
+        if (basicPrice <= 0) {
+            throw new IllegalArgumentException("цена должна быть выше 0!");
+        }
+        if ((discountPercent < 0) || (discountPercent > 100)) {
+            throw new IllegalArgumentException("Процент скидки должен быть от 0 до 100!");
+        }
     }
     @Override
     public int getPrice() {
