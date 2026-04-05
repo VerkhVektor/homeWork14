@@ -31,16 +31,20 @@ public class ProductBasket {
             if (product == null) {
                 continue;
             }
-            summary += product.getCost();
+            summary += product.getPrice();
         }
         return summary;
     }
 
     public void printBasketInfo() {
         int k = 0;
+        int countSpecial = 0;
         for (int i = 0; i < basket.length; i++) {
             if (basket[i] != null) {
-                System.out.println(basket[i].getName() + ": " + basket[i].getCost());
+                if (basket[i].isSpecial()) {
+                    countSpecial++;
+                }
+                System.out.println(basket[i].toString());
                 k++;
             }
         }
@@ -48,7 +52,9 @@ public class ProductBasket {
             System.out.println("В корзине пусто");
         } else {
             System.out.println("Итого: " + getSummaryBasket());
+            System.out.println("Специальных товаров: " + countSpecial);
         }
+
 
     }
 
