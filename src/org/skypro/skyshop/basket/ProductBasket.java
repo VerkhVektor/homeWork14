@@ -2,26 +2,31 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.Product;
 
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
 public class ProductBasket {
-    private Product[] basket;
+    private List <Product> basket;
 
 
     public ProductBasket() {
-        this.basket = new Product[5];
+        this.basket = new LinkedList<>();
     }
 
     public void addInBasket(Product product) {
-        byte k = 0;
-        for (int i = 0; i < basket.length; i++) {
-            if (basket[i] == null) {
-                basket[i] = product;
-                break;
-            }
-            k++;
-        }
-        if (k == 5) {
-            System.out.println("Невозможно добавить продукт");
-        }
+//        byte k = 0;
+//        for (int i = 0; i < basket.length; i++) {
+//            if (basket[i] == null) {
+//                basket[i] = product;
+//                break;
+//            }
+//            k++;
+//        }
+//        if (k == 5) {
+//            System.out.println("Невозможно добавить продукт");
+//        }
+        this.basket.add(product);
 
     }
 
@@ -39,12 +44,12 @@ public class ProductBasket {
     public void printBasketInfo() {
         int k = 0;
         int countSpecial = 0;
-        for (int i = 0; i < basket.length; i++) {
-            if (basket[i] != null) {
-                if (basket[i].isSpecial()) {
+        for (Product el : basket) {
+            if (el != null) {
+                if (el.isSpecial()) {
                     countSpecial++;
                 }
-                System.out.println(basket[i].toString());
+                System.out.println(el.toString());
                 k++;
             }
         }
@@ -72,9 +77,25 @@ public class ProductBasket {
 
 
     public void cleanBasket() {
-        for (int i = 0; i < basket.length; i++) {
-            basket[i] = null;
+        for (Product product : basket) {
+            product = null;
         }
+    }
+
+    public List deleteProduct(String name) {
+       Iterator<Product> iterator = basket.iterator() ;
+       List <Product> deletedProducts = new LinkedList<>();
+       while (iterator.hasNext()) {
+           Product product = iterator.next();
+           if (product.getName().equals(name)) {
+               deletedProducts.add(product);
+               iterator.remove();
+           }
+       }
+       if (deletedProducts.isEmpty()) {
+           System.out.println("Список пуст!");
+       }
+       return deletedProducts;
     }
 
 }

@@ -4,6 +4,7 @@ import org.skypro.skyshop.article.Article;
 import org.skypro.skyshop.basket.ProductBasket;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class App  {
     static void main() throws SearchEngine.BestResultNotFound {
@@ -49,7 +50,13 @@ public class App  {
         //SearchEngine
         // и добавьте в него все товары, которые создаются для проверки других методов.
 
-        SearchEngine testSearch1 = new SearchEngine(new Searchable[]{product1, product2,product3,product4,product5});
+        SearchEngine testSearch1 = new SearchEngine();
+        testSearch1.add(product1);
+        testSearch1.add(product2);
+        testSearch1.add(product3);
+        testSearch1.add(product4);
+        testSearch1.add(product5);
+        testSearch1.add(product6);
         // Создайте несколько объектов Article
         Article article1 = new Article("Про уродов и Людей", "Статья про фильм Балабанова");
         Article article2 = new Article("Название статьи 2", "Текст второй статьи");
@@ -63,9 +70,9 @@ public class App  {
 
         //Продемонcтрировать работу search
 
-        System.out.println(Arrays.toString(testSearch1.search("Название статьи 3")));
-        System.out.println(Arrays.toString(testSearch1.search("Телефон")));
-        System.out.println(Arrays.toString(testSearch1.search("Текст второй статьи")));
+        System.out.println((testSearch1.search("Название статьи 3")));
+        System.out.println((testSearch1.search("Телефон")));
+        System.out.println((testSearch1.search("Текст второй статьи")));
 
         try {
             Product productExeption1 = new SimpleProduct("", 60000);
@@ -97,6 +104,44 @@ public class App  {
         } catch ( SearchEngine.BestResultNotFound e) {
             System.out.println( e.getMessage());
         }
+
+        System.out.println("ЗАДАНИЕ ПО КОЛЛЕКЦИЯМ:     ");
+        ProductBasket basket2 = new ProductBasket();
+        basket2.addInBasket(product2);
+        basket2.addInBasket(product2);
+        basket2.addInBasket(product3);
+        basket2.addInBasket(product4);
+        System.out.println("ТУТ ДОЛЖНО БЫТЬ 2 НОУТБУКА     ");
+        basket2.printBasketInfo();
+        System.out.println(basket2.deleteProduct("Ноутбук"));
+        System.out.println("ТУТ НЕ ДОЛЖНО БЫТЬ  НОУТБУКОВ     ");
+        basket2.printBasketInfo();
+        System.out.println(basket2.deleteProduct("Ноутбук"));
+        basket2.printBasketInfo();
+
+       SearchEngine testSearch2 = new SearchEngine();
+       testSearch2.add(product1);
+       testSearch2.add(product2);
+       testSearch2.add(product3);
+       testSearch2.add(product3);
+       testSearch2.add(product4);
+       testSearch2.add(product4);
+       testSearch2.add(product4);
+       testSearch2.add(product4);
+       testSearch2.add(product4);
+       testSearch2.add(article1);
+       testSearch2.add(article2);
+       testSearch2.add(article2);
+       testSearch2.add(article3);
+
+
+        System.out.println(testSearch2.search("Название"));
+        System.out.println(testSearch2.search("Клавиатура"));
+
+
+
+
+
 
 
 
