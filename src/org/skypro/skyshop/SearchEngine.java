@@ -14,7 +14,7 @@ public class SearchEngine {
 
 
         TreeMap result = new TreeMap();
-        Iterator <Searchable> iterator = searchable.values().iterator();
+        Iterator<Searchable> iterator = searchable.values().iterator();
         while (iterator.hasNext()) {
             String item = iterator.next().searchTerm();
             if (item != null && item.contains(searchText)) {
@@ -42,10 +42,10 @@ public class SearchEngine {
             int index = 0;
             int indexSubstring = element.searchTerm().indexOf(search, index);
             while (indexSubstring != -1) {
-                    countOfCommon++;
-                    index = indexSubstring + element.searchTerm().length();
-                    indexSubstring = element.searchTerm().indexOf(search, index);
-                }
+                countOfCommon++;
+                index = indexSubstring + element.searchTerm().length();
+                indexSubstring = element.searchTerm().indexOf(search, index);
+            }
             if (countOfCommon > max) {
                 max = countOfCommon;
                 maxCommon = element;

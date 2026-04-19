@@ -5,7 +5,7 @@ import org.skypro.skyshop.Product;
 import java.util.*;
 
 public class ProductBasket {
-    private HashMap<String, List <Product> > basket;
+    private HashMap<String, List<Product>> basket;
 
 
     public ProductBasket() {
@@ -13,13 +13,12 @@ public class ProductBasket {
     }
 
     public void addInBasket(Product product) {
-        List <Product> products= new ArrayList<Product>();
-        if(this.basket.containsKey(product.getName())) {
+        List<Product> products = new ArrayList<Product>();
+        if (this.basket.containsKey(product.getName())) {
             this.basket.get(product.getName()).add(product);
         } else {
             basket.computeIfAbsent(product.getName(), k -> new ArrayList<>()).add(product);
         }
-
 
 
         //        byte k = 0;
@@ -97,17 +96,17 @@ public class ProductBasket {
 
     public List deleteProduct(String name) {
 //      Iterator<Product> iterator = basket.get(name).iterator() ;
-      List <Product> deletedProducts = new LinkedList<>();
+        List<Product> deletedProducts = new LinkedList<>();
 
-      for (Map.Entry<String, List<Product>> product : basket.entrySet()) {
-          for (Product p : product.getValue()) {
-              if (p.getName().equals(name)) {
-                  deletedProducts.add(p);
-              }
-          }
-      }
+        for (Map.Entry<String, List<Product>> product : basket.entrySet()) {
+            for (Product p : product.getValue()) {
+                if (p.getName().equals(name)) {
+                    deletedProducts.add(p);
+                }
+            }
+        }
         basket.remove(name);
-      return deletedProducts;
+        return deletedProducts;
 //       while (iterator.hasNext()) {
 //           Product product = iterator.next();
 //           if (product.getName().equals(name)) {
@@ -128,7 +127,7 @@ public class ProductBasket {
 //                if (deletedProducts.isEmpty()) {
 //                    System.out.println("Список пуст!");
 //                }
-        }
     }
+}
 
 
