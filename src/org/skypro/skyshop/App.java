@@ -6,7 +6,7 @@ import org.skypro.skyshop.basket.ProductBasket;
 import java.util.Arrays;
 import java.util.List;
 
-public class App  {
+public class App {
     static void main() throws SearchEngine.BestResultNotFound {
         Product product1 = new SimpleProduct("Телефон", 60000);
         Product product2 = new DiscountedProduct("Ноутбук", 50000, 20);
@@ -43,7 +43,6 @@ public class App  {
         System.out.println(basket1.isInBasket("Телефон"));
 
 
-
         // Полиморфизм, интерфейсы
 
         //Создайте один объект типа
@@ -70,9 +69,9 @@ public class App  {
 
         //Продемонcтрировать работу search
 
-        System.out.println((testSearch1.search("Название статьи 3")));
-        System.out.println((testSearch1.search("Телефон")));
-        System.out.println((testSearch1.search("Текст второй статьи")));
+//        System.out.println((testSearch1.search("Название статьи 3")));
+//        System.out.println((testSearch1.search("Телефон")));
+//        System.out.println((testSearch1.search("Текст второй статьи")));
 
         try {
             Product productExeption1 = new SimpleProduct("", 60000);
@@ -95,14 +94,14 @@ public class App  {
 
         try {
             System.out.println(testSearch1.maxCommonSearch("текст").toString());
-        } catch ( SearchEngine.BestResultNotFound e) {
-            System.out.println( e.getMessage());
+        } catch (SearchEngine.BestResultNotFound e) {
+            System.out.println(e.getMessage());
         }
 
         try {
             System.out.println(testSearch1.maxCommonSearch("неттакого").toString());
-        } catch ( SearchEngine.BestResultNotFound e) {
-            System.out.println( e.getMessage());
+        } catch (SearchEngine.BestResultNotFound e) {
+            System.out.println(e.getMessage());
         }
 
         System.out.println("ЗАДАНИЕ ПО КОЛЛЕКЦИЯМ:     ");
@@ -119,39 +118,24 @@ public class App  {
         System.out.println(basket2.deleteProduct("Ноутбук"));
         basket2.printBasketInfo();
 
-       SearchEngine testSearch2 = new SearchEngine();
-       testSearch2.add(product1);
-       testSearch2.add(product2);
-       testSearch2.add(product3);
-       testSearch2.add(product3);
-       testSearch2.add(product4);
-       testSearch2.add(product4);
-       testSearch2.add(product4);
-       testSearch2.add(product4);
-       testSearch2.add(product4);
-       testSearch2.add(article1);
-       testSearch2.add(article2);
-       testSearch2.add(article2);
-       testSearch2.add(article3);
+        SearchEngine testSearch2 = new SearchEngine();
+        testSearch2.add(product1);
+        testSearch2.add(product2);
+        testSearch2.add(product3);
+        testSearch2.add(product3);
+        testSearch2.add(product4);
+        testSearch2.add(product4);
+        testSearch2.add(product4);
+        testSearch2.add(product4);
+        testSearch2.add(product4);
+        testSearch2.add(article1);
+        testSearch2.add(article2);
+        testSearch2.add(article2);
+        testSearch2.add(article3);
 
 
         System.out.println(testSearch2.search("Название"));
         System.out.println(testSearch2.search("Клавиатура"));
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     }
