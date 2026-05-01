@@ -1,5 +1,7 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.article.Article;
+
 public abstract class Product implements Searchable{
     protected String name;
     //private final int cost;
@@ -34,6 +36,15 @@ public abstract class Product implements Searchable{
     @Override
     public String searchContent() {
         return "PRODUCT";
+    }
+
+    public boolean equals(Product product) {
+        return this.name.equals(product.getName());
+    }
+
+    @Override
+    public int hashCode() {
+        return this.name.hashCode();
     }
 }
 

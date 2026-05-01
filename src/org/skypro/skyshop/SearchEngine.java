@@ -1,25 +1,21 @@
 package org.skypro.skyshop;
 
-import java.lang.reflect.Array;
 import java.util.*;
 
 public class SearchEngine {
-    public Map<String, Searchable> searchable;
+    public HashSet <String> searchable;
 
     public SearchEngine() {
-        this.searchable = new TreeMap<>();
+        this.searchable = new HashSet<>();
     }
 
-    public TreeMap search(String searchText) {
+    public TreeSet search(String searchText) {
 
 
-        TreeMap result = new TreeMap();
-        Iterator<Searchable> iterator = searchable.values().iterator();
-        while (iterator.hasNext()) {
-            String item = iterator.next().searchTerm();
-            if (item != null && item.contains(searchText)) {
-                result.put(item, searchable.get(item));
-
+        TreeSet result = new TreeSet(new SearchComparator());
+        for (String element : searchable) {
+            if (element.contains(searchText)) {
+                result.add(element);
             }
         }
         return result;
@@ -27,24 +23,22 @@ public class SearchEngine {
 
 
     public void add(Searchable newElement) {
-//        Searchable[] newSearchable = Arrays.copyOf(searchable, searchable.length + 1);
-//        newSearchable[newSearchable.length - 1] = newElement;
-//        searchable = newSearchable;
-        searchable.put(newElement.searchTerm(), newElement);
+
+        searchable.add(newElement.searchTerm());
     }
 
 
-    public Searchable maxCommonSearch(String search) throws BestResultNotFound {
+    public String maxCommonSearch(String search) throws BestResultNotFound {
         int max = 0;
-        Searchable maxCommon = null;
-        for (Searchable element : searchable.values()) {
+        String maxCommon = null;
+        for (String element : searchable) {
             int countOfCommon = 0;
             int index = 0;
-            int indexSubstring = element.searchTerm().indexOf(search, index);
+            int indexSubstring = element.indexOf(search, index);
             while (indexSubstring != -1) {
                 countOfCommon++;
-                index = indexSubstring + element.searchTerm().length();
-                indexSubstring = element.searchTerm().indexOf(search, index);
+                index = indexSubstring + element.length();
+                indexSubstring = element.indexOf(search, index);
             }
             if (countOfCommon > max) {
                 max = countOfCommon;
@@ -66,6 +60,21 @@ public class SearchEngine {
             super(message);
         }
 
+    }
+
+    public static class SearchComparator implements Comparator<String> {
+
+        // Метод compare работает так же, как compareTo в интерфейсе Comparable
+        // Различие в том, что он сравнивает 2 объекта из аргументов,
+        // а не this и other
+        // Контракт у этого метода такой же, как у метода compareTo
+        @Override
+        public int compare(String s1, String s2) {
+            if (Integer.compare(s1.length(), s2.length()) == 0) {
+                return s1.compareTo(s2);
+            }
+            return Integer.compare(s2.length(), s1.length());
+        }
     }
 
 }

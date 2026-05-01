@@ -58,20 +58,28 @@ public class App {
         testSearch1.add(product6);
         // Создайте несколько объектов Article
         Article article1 = new Article("Про уродов и Людей", "Статья про фильм Балабанова");
-        Article article2 = new Article("Название статьи 2", "Текст второй статьи");
-        Article article3 = new Article("Название статьи 3", "Текст текст текст статьи длиииинннный!!");
+        Article article2 = new Article("Я Название статьи 2", "Текст второй статьи");
+        Article article3 = new Article("В Название статьи 3", "Текст текст текст статьи длиииинннный!!");
+        Article article4 = new Article("В Название статьи 4", "Текст текст текст статьи длиииинннный!!");
+        Article article5 = new Article("Б Название статьи 5", "Текст текст текст статьи длиииинннный!!");
+        Article article6 = new Article(" Название статьи 67", "Текст текст текст статьи длиииинннный!!");
+        Article article7 = new Article("Название статьи 5454545", "Текст текст текст статьи длиииинннный!!");
 
         //Добавьте их в SearchEngine
 
         testSearch1.add(article1);
         testSearch1.add(article2);
         testSearch1.add(article3);
+        testSearch1.add(article4);
+        testSearch1.add(article5);
+        testSearch1.add(article7);
+        testSearch1.add(article6);
 
         //Продемонcтрировать работу search
 
-//        System.out.println((testSearch1.search("Название статьи 3")));
-//        System.out.println((testSearch1.search("Телефон")));
-//        System.out.println((testSearch1.search("Текст второй статьи")));
+        System.out.println((testSearch1.search("Название")));
+        System.out.println((testSearch1.search("Телефон")));
+        System.out.println((testSearch1.search("Текст второй статьи")));
 
         try {
             Product productExeption1 = new SimpleProduct("", 60000);
@@ -93,13 +101,13 @@ public class App {
 
 
         try {
-            System.out.println(testSearch1.maxCommonSearch("текст").toString());
+            System.out.println(testSearch1.maxCommonSearch("Название"));
         } catch (SearchEngine.BestResultNotFound e) {
             System.out.println(e.getMessage());
         }
 
         try {
-            System.out.println(testSearch1.maxCommonSearch("неттакого").toString());
+            System.out.println(testSearch1.maxCommonSearch("неттакого"));
         } catch (SearchEngine.BestResultNotFound e) {
             System.out.println(e.getMessage());
         }

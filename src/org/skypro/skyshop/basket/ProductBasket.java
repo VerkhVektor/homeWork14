@@ -21,19 +21,6 @@ public class ProductBasket {
         }
 
 
-        //        byte k = 0;
-//        for (int i = 0; i < basket.length; i++) {
-//            if (basket[i] == null) {
-//                basket[i] = product;
-//                break;
-//            }
-//            k++;
-//        }
-//        if (k == 5) {
-//            System.out.println("Невозможно добавить продукт");
-//        }
-        //this.basket.add(product);
-
     }
 
     public int getSummaryBasket() {
@@ -95,7 +82,6 @@ public class ProductBasket {
     }
 
     public List deleteProduct(String name) {
-//      Iterator<Product> iterator = basket.get(name).iterator() ;
         List<Product> deletedProducts = new LinkedList<>();
 
         for (Map.Entry<String, List<Product>> product : basket.entrySet()) {
@@ -107,26 +93,7 @@ public class ProductBasket {
         }
         basket.remove(name);
         return deletedProducts;
-//       while (iterator.hasNext()) {
-//           Product product = iterator.next();
-//           if (product.getName().equals(name)) {
-//               deletedProducts.add(product);
-//               iterator.remove();
-//           }
-//       }
-//       if (deletedProducts.isEmpty()) {
-//           System.out.println("Список пуст!");
-//       }
-//       return deletedProducts;
-//        for (Map.Entry<String, List<Product>> product : basket.entrySet()) {
-//            for (Product p : product.getValue()) {
-//                if (product.getKey().equals(name)) {
-//                    basket.remove(product.getKey());
-//                    deletedProducts.add(p);
-//                }
-//                if (deletedProducts.isEmpty()) {
-//                    System.out.println("Список пуст!");
-//                }
+
     }
 }
 

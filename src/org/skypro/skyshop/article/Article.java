@@ -13,7 +13,7 @@ public class Article implements Searchable {
 
     @Override
     public String toString() {
-        return title + "\n" + text;
+        return title;
     }
 
     @Override
@@ -24,5 +24,15 @@ public class Article implements Searchable {
     @Override
     public String searchContent() {
         return "ARTICLE";
+    }
+
+
+    public boolean equals(Article art) {
+        return this.title.equals(art.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return this.title.hashCode();
     }
 }
