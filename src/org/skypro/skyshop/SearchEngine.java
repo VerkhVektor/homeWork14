@@ -3,7 +3,7 @@ package org.skypro.skyshop;
 import java.util.*;
 
 public class SearchEngine {
-    public HashSet <String> searchable;
+    public HashSet<String> searchable;
 
     public SearchEngine() {
         this.searchable = new HashSet<>();

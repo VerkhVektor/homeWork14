@@ -2,7 +2,7 @@ package org.skypro.skyshop;
 
 import org.skypro.skyshop.article.Article;
 
-public abstract class Product implements Searchable{
+public abstract class Product implements Searchable {
     protected String name;
     //private final int cost;
 
@@ -25,7 +25,6 @@ public abstract class Product implements Searchable{
     public abstract int getPrice();
 
     public abstract boolean isSpecial();
-
 
 
     @Override
