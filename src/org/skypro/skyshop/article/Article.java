@@ -26,9 +26,13 @@ public class Article implements Searchable {
         return "ARTICLE";
     }
 
-    //Сравнение строк иетодом штатного eqals для String
-    public boolean equals(Article art) {
-        return this.title.equals(art.title);
+
+    @Override
+    public boolean equals(Searchable obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Article article = (Article) obj;
+        return this.title.equals(article.title);
     }
 
     @Override

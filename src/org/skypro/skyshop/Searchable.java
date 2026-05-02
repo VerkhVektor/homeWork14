@@ -1,5 +1,7 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.article.Article;
+
 public interface Searchable {
     String searchTerm();
 
@@ -8,4 +10,10 @@ public interface Searchable {
     default String getStringRepresentation() {
         return searchTerm() + " — " + searchContent();
     }
+
+
+     boolean equals(Searchable obj);
+
+
+
 }
