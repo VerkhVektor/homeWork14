@@ -28,7 +28,7 @@ public class Article implements Searchable {
 
 
     @Override
-    public boolean equals(Searchable obj) {
+    public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Article article = (Article) obj;

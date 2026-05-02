@@ -11,8 +11,8 @@ public interface Searchable {
         return searchTerm() + " — " + searchContent();
     }
 
-
-     boolean equals(Searchable obj);
+//
+//     boolean equals(Searchable obj);
 
 
 
