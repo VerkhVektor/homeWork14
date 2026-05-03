@@ -20,7 +20,9 @@ public abstract class Product implements Searchable {
         return name;
     }
 
-    public abstract int getPrice();
+    public  int getPrice() {
+        return 0;
+    }
 
     public abstract boolean isSpecial();
 

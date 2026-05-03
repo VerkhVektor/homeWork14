@@ -32,7 +32,7 @@ public class App {
         //Поиск товара, который есть в корзине.
         System.out.println(basket1.isInBasket("Телефон"));
         //Поиск товара, которого нет в корзине.
-        System.out.println(basket1.isInBasket("Монитор"));
+        System.out.println(basket1.isInBasket("Такого в корзине нет"));
         //Очистка корзины.
         basket1.cleanBasket();
         //Печать содержимого пустой корзины.
@@ -144,6 +144,7 @@ public class App {
 
         System.out.println(testSearch2.search("Название"));
         System.out.println(testSearch2.search("Клавиатура"));
+        basket1.printBasketInfo();
 
 
     }

@@ -2,7 +2,9 @@ package org.skypro.skyshop;
 
 import org.skypro.skyshop.article.Article;
 
+import javax.naming.directory.SearchResult;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
     public HashSet<Searchable> searchable;
@@ -14,23 +16,43 @@ public class SearchEngine {
     public TreeSet search(String searchText) {
 
 
-        TreeSet<Searchable> result = new TreeSet(new Comparator<Searchable>() {
-            @Override
-            public int compare(Searchable o1, Searchable o2) {
-                if (Integer.compare(o1.searchTerm().length(), o2.searchTerm().length()) == 0) {
-                    return (o1.searchTerm().compareTo(o2.searchTerm()));
-                }
-                return Integer.compare(o1.searchTerm().length(), o2.searchTerm().length());
+//        TreeSet<Searchable> result = new TreeSet(new Comparator<Searchable>() {
+//            @Override
+//            public int compare(Searchable o1, Searchable o2) {
+//                if (Integer.compare(o1.searchTerm().length(), o2.searchTerm().length()) == 0) {
+//                    return (o1.searchTerm().compareTo(o2.searchTerm()));
+//                }
+//                return Integer.compare(o1.searchTerm().length(), o2.searchTerm().length());
+//
+//
+//            }
+//        });
+
+        //Через стримы
+
+        TreeSet <Searchable> searchResult = searchable.stream()
+                .filter(i -> i.searchTerm().contains(searchText))
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new Comparator<Searchable>() {
+                    @Override
+                    public int compare(Searchable o1, Searchable o2) {
+                        if (Integer.compare(o1.searchTerm().length(), o2.searchTerm().length()) == 0) {
+                            return (o1.searchTerm().compareTo(o2.searchTerm()));
+                        }
+                        return Integer.compare(o1.searchTerm().length(), o2.searchTerm().length());
 
 
-            }
-        });
-        for (Searchable element : searchable) {
-            if (element.searchTerm().contains(searchText)) {
-                result.add(element);
-            }
-        }
-        return result;
+                    }
+                })));
+
+
+
+
+//        for (Searchable element : searchable) {
+//            if (element.searchTerm().contains(searchText)) {
+//                result.add(element);
+//            }
+        //}
+        return searchResult;
     }
 
 
